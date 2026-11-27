@@ -175,6 +175,28 @@ nav button[aria-selected="true"]{color:var(--red)}
 .pay td{padding:7px 4px;border-top:1px solid var(--line)}
 .pay td:last-child{text-align:right;font-weight:800;white-space:nowrap}
 .tip{font-size:14px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.help em{font-style:normal;font-family:var(--han);font-weight:600;color:var(--muted);white-space:nowrap;margin-left:2px}
+.steps,.hints{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:12px;padding:5px 2px;font-size:15.5px;line-height:1.35}
+.steps i,.hints i{font-style:normal;flex:none;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.jpcard{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 14px;border-radius:16px;color:#FFF4DC;
+  background:radial-gradient(circle at 20% 30%,#9c2420,#3a0708)}
+.jpcard b{font-family:var(--sign);font-weight:400;font-size:26px;color:var(--gold);text-shadow:0 0 12px rgba(232,181,74,.7)}
+.jpcard span{flex:1;font-size:14.5px;font-weight:700}
+.jpcard em{color:var(--gold-soft)}
+.jpcard strong{font:900 20px var(--ui);color:var(--gold)}
+.coinrow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:10px 0 4px}
+.coinrow span{font-size:12.5px;padding:4px 8px;white-space:nowrap;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+.coinrow b{color:var(--text);margin-left:2px}
+.hints{margin-top:8px}
+.hints li{display:flex;align-items:center;gap:10px;font-size:14px;padding:3px 2px;color:var(--text)}
+.hints i{width:26px;height:26px;border-radius:8px;font-size:15px;background:none}
+.hints .dot{background:#FFF8EC}
+.hints .dot.g{box-shadow:inset 0 0 0 3px #7FD1B0}
+.hints .dot.y{box-shadow:inset 0 0 0 3px var(--gold),0 0 8px 1px rgba(232,181,74,.7)}
+.lang{display:flex;width:max-content;margin:0 auto 12px;padding:3px;border-radius:999px;border:1.5px solid var(--line)}
+.lang button{border:0;background:transparent;color:var(--muted);font:700 13px var(--ui);padding:6px 14px;min-height:32px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--page)}
 
 .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--page);padding:12px 16px;border-radius:12px;font-weight:600;font-size:14.5px;display:none;z-index:30;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{display:block}
@@ -231,7 +253,7 @@ nav button[aria-selected="true"]{color:var(--red)}
     </div>
 
     <div class="parts">
-      <h2>지금 릴에 나오는 부품</h2>
+      <h2>지금 릴에 나오는 블록</h2>
       <div class="chips" id="chips"></div>
       <p class="next-unlock" id="nextUnlock"></p>
     </div>
@@ -282,23 +304,50 @@ nav button[aria-selected="true"]{color:var(--red)}
 </div>
 
 <div class="veil" id="helpVeil">
-  <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="helpTitle-ko">
     <div class="grab"></div>
-    <h3 id="helpTitle">한자 잭팟 하는 방법</h3>
-    <ol>
-      <li>돌리기를 누르면 세 릴이 돌아가고 부품이 하나씩 멈춰요.</li>
-      <li>멈춘 부품 중 두세 개가 진짜 글자를 이루면 당첨이에요. 순서와 위치는 상관없어요.</li>
-      <li>마음에 드는 부품은 아래 잡기를 눌러 고정하세요. 다음 판에 그 릴은 돌지 않아요.</li>
-      <li>릴을 누르면 그 부품의 발음을 들을 수 있어요.</li>
-    </ol>
-    <table class="pay">
-      <tr><td>새 글자 발견</td><td>+5 코인</td></tr>
-      <tr><td>이미 찾은 글자</td><td>+2 코인</td></tr>
-      <tr><td>한 번 돌리기</td><td>−1 코인</td></tr>
-      <tr><td>잡기를 쓰고 돌리기</td><td>−2 코인</td></tr>
-      <tr><td>大奖: 같은 부품 세 개로 글자 완성 (木木木=森, 日日日=晶, 口口口=品, 人人人=众, 一一一=三)</td><td>보너스 +15</td></tr>
-    </table>
-    <p class="tip">릴이 초록 테두리로 빛나면 글자까지 한 칸 남았다는 뜻이에요. 그 부품을 잡고 다시 돌려 보세요. 예를 들어 日을 잡아 두고 月이 나오면 明이 돼요. 코인이 떨어지면 복습 퀴즈로 다시 채울 수 있어요.</p>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+
+    <div data-help="ko" lang="ko">
+      <h3 id="helpTitle-ko">한자 잭팟 하는 법</h3>
+      <ul class="steps">
+        <li><i>🎰</i><span>돌려서 블록 세 개를 뽑아요</span></li>
+        <li><i>✨</i><span>두세 개가 한자가 되면 당첨! <em>人+木=休</em></span></li>
+        <li><i>✋</i><span>맘에 드는 블록은 <b>잡기</b>로 꾹</span></li>
+        <li><i>🔊</i><span>릴을 톡 누르면 발음이 나와요</span></li>
+        <li><i>📖</i><span>모은 글자는 도감에 쏙, 새 블록도 열려요</span></li>
+      </ul>
+      <div class="jpcard"><b>大奖</b><span>같은 블록 셋! <em>人人人=众</em></span><strong>+15</strong></div>
+      <div class="coinrow"><span>돌리기 <b>−1</b></span><span>잡기 <b>−2</b></span><span>새 글자 <b>+5</b></span><span>또 찾기 <b>+2</b></span></div>
+      <ul class="hints">
+        <li><i class="dot g"></i>초록 테두리 = 하나만 더!</li>
+        <li><i class="dot y"></i>금색 반짝 = 大奖 찬스!</li>
+        <li><i>🪙</i>코인이 없으면 퀴즈로 충전</li>
+      </ul>
+    </div>
+
+    <div data-help="en" lang="en" hidden>
+      <h3 id="helpTitle-en">How to play</h3>
+      <ul class="steps">
+        <li><i>🎰</i><span>Spin to get three blocks</span></li>
+        <li><i>✨</i><span>2–3 blocks make a character? You win! <em>人+木=休</em></span></li>
+        <li><i>✋</i><span>Like a block? <b>Hold</b> it (잡기)</span></li>
+        <li><i>🔊</i><span>Tap a reel to hear it</span></li>
+        <li><i>📖</i><span>New characters fill your collection and unlock new blocks</span></li>
+      </ul>
+      <div class="jpcard"><b>大奖</b><span>Three of a kind! <em>人人人=众</em></span><strong>+15</strong></div>
+      <div class="coinrow"><span>Spin <b>−1</b></span><span>Hold <b>−2</b></span><span>New <b>+5</b></span><span>Repeat <b>+2</b></span></div>
+      <ul class="hints">
+        <li><i class="dot g"></i>Green border = one block away!</li>
+        <li><i class="dot y"></i>Gold glow = jackpot chance!</li>
+        <li><i>🪙</i>Out of coins? Refill with a quiz</li>
+      </ul>
+      <p class="tip">The rest of the game is in Korean.</p>
+    </div>
+
     <div class="row"><button class="next" id="helpClose">시작하기</button></div>
   </div>
 </div>
@@ -351,7 +400,7 @@ const R = [
   {o:"古",i:"口十",p:"gǔ",say:"古代",sayPy:"gǔ dài",sayM:"고대",m:"옛날",lv:1,w:"기억 팁: 열 사람의 입을 거쳐 전해진 이야기는 아주 오래된 것이에요."},
   {o:"尘",i:"小土",p:"chén",m:"먼지",lv:1,w:"작은 흙 알갱이, 먼지예요."},
   {o:"他",i:"人也",p:"tā",m:"그(남자)",lv:1,w:"사람과 也: 그 남자.",n:"왼쪽에 오면 人은 亻가 돼요. 他(그)와 她(그녀)는 발음이 똑같이 tā예요."},
-  {o:"她",i:"女也",p:"tā",m:"그녀",lv:1,w:"여자와 也: 그녀.",n:"他와 비교해 보세요. 왼쪽 부품만 달라요."},
+  {o:"她",i:"女也",p:"tā",m:"그녀",lv:1,w:"여자와 也: 그녀.",n:"他와 비교해 보세요. 왼쪽 블록만 달라요."},
   {o:"地",i:"土也",p:"dì",m:"땅",lv:1,w:"흙과 也: 발아래의 땅이에요.",n:"왼쪽에 오면 土의 마지막 획이 위로 비스듬히 올라가요."},
   {o:"妈",i:"女马",p:"mā",m:"엄마",lv:1,w:"女는 여성과 관련 있다는 뜻을, 马(mǎ)는 소리를 알려 줘요.",n:"소리 힌트: 马 mǎ → 妈 mā."},
   {o:"吗",i:"口马",p:"ma",say:"好吗",sayPy:"hǎo ma",sayM:"괜찮아요?",m:"의문 조사",lv:1,w:"口는 말소리라는 뜻을, 马는 소리를 알려 줘요. 문장 끝에 吗를 붙이면 질문이 돼요."},
@@ -694,7 +743,7 @@ function renderChips(){
     el.appendChild(b);
   });
   const left=lv<MAXLV?UNLOCK[lv+1]-found.length:0;
-  $("nextUnlock").textContent=lv<MAXLV?`글자 ${left}개를 더 찾으면 새 부품이 릴에 들어가요 · ${lv}/${MAXLV}단계`:`모든 부품이 릴에 들어갔어요 · ${MAXLV}/${MAXLV}단계`;
+  $("nextUnlock").textContent=lv<MAXLV?`글자 ${left}개를 더 찾으면 새 블록이 릴에 들어가요 · ${lv}/${MAXLV}단계`:`모든 블록이 릴에 들어갔어요 · ${MAXLV}/${MAXLV}단계`;
   $("found").textContent=found.length; $("total").textContent=R.length;
 }
 
@@ -797,7 +846,7 @@ function settle(){
       if(!jackpot) setTimeout(()=>reveal(r,parts,`새 글자 · 코인 +${gain}`),650);
       const after=level();
       if(after>before) setTimeout(()=>sFanfare(),1300+lag);
-      if(after>before) setTimeout(()=>toast("새 부품이 릴에 들어갔어요: "+BASE.filter(b=>b.lv===after).map(b=>b.c).join(" ")),1400+lag);
+      if(after>before) setTimeout(()=>toast("새 블록이 릴에 들어갔어요: "+BASE.filter(b=>b.lv===after).map(b=>b.c).join(" ")),1400+lag);
       if(found.length===R.length) setTimeout(()=>toast("모든 글자를 찾았어요! 🎉"),1700+lag);
     }else{
       msg(`${jackpot?"大奖! ":""}${parts.join(" + ")} = ${r.o} (${r.p}, “${r.m}”) · 이미 찾은 글자예요. 코인 +${gain}`);
@@ -809,7 +858,7 @@ function settle(){
   if(nm){
     nm.used.forEach(i=>reelEls[i].classList.add("tease")); sAww();
     const shown=nm.used.map(i=>reels[i]).join("·");
-    msg(`아까워요! “${nm.x.r.m}”까지 부품 하나 남았어요. ${shown}을(를) 잡고 다시 돌려 보세요.`);
+    msg(`아까워요! “${nm.x.r.m}”까지 블록 하나 남았어요. ${shown}을(를) 잡고 다시 돌려 보세요.`);
   }else{
     sMiss();
     msg(coins<spinCost()?"코인이 떨어졌어요. 복습 퀴즈로 코인을 받으세요.":"이번엔 글자가 안 맞았어요. 다시 돌려 보세요.");
@@ -866,12 +915,24 @@ $("qz-done").onclick=()=>{closeSheet("quizVeil");msg("코인을 채웠어요. �
 
 $("helpBtn").onclick=()=>openSheet("helpVeil");
 $("helpClose").onclick=()=>closeSheet("helpVeil");
+// help language: remembered choice, else the browser language (Korean browsers → 한국어, others → English)
+function setHelpLang(l){
+  document.querySelectorAll("#helpVeil [data-help]").forEach(d=>d.hidden=d.dataset.help!==l);
+  document.querySelectorAll("#helpVeil .lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  $("helpVeil").querySelector(".sheet").setAttribute("aria-labelledby","helpTitle-"+l);
+  $("helpClose").textContent=l==="en"?"Start playing":"시작하기";
+  try{localStorage.setItem("hanzi-slot-lang",l)}catch(e){}
+}
+document.querySelectorAll("#helpVeil .lang button").forEach(b=>b.onclick=()=>setHelpLang(b.dataset.lang));
+{let l=null;try{l=localStorage.getItem("hanzi-slot-lang")}catch(e){}
+ if(l!=="ko"&&l!=="en") l=/^ko/i.test(navigator.language||"ko")?"ko":"en";
+ setHelpLang(l);}
 $("helpVeil").onclick=e=>{if(e.target.id==="helpVeil")closeSheet("helpVeil")};
 $("spin").onclick=spin; $("lever").onclick=spin;
 
 function renderColl(){
   const el=$("collList"); el.innerHTML="";
-  const names={1:"1단계 · 간단한 모양",2:"2단계 · 크고 작은 것과 밭",3:"3단계 · 가족과 불",4:"4단계 · 지붕, 울타리, 풀, 문",5:"5단계 · 마음, 손, 소리 부품",6:"6단계 · 모양이 바뀌는 부품"};
+  const names={1:"1단계 · 간단한 모양",2:"2단계 · 크고 작은 것과 밭",3:"3단계 · 가족과 불",4:"4단계 · 지붕, 울타리, 풀, 문",5:"5단계 · 마음, 손, 소리 블록",6:"6단계 · 모양이 바뀌는 블록"};
   for(let lv=1;lv<=MAXLV;lv++){
     const h=document.createElement("div");h.className="lvl";
     h.textContent=names[lv]+(lv>level()?` (글자 ${UNLOCK[lv]}개를 찾으면 열림)`:"");
